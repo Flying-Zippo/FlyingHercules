@@ -33,7 +33,7 @@ body{
 }
 .bg{
   position:fixed;inset:0;z-index:-2;
-  background-image:url('data:image/jpeg;base64,__IMG_BG_0__');
+  background-color:var(--ink);
   background-size:cover;
   background-position:center;
   filter:saturate(.9);
@@ -166,12 +166,12 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--am
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg" data-b64="assets/bg.b64"></div>
 <main class="wrap">
 
   <section class="card" id="mainSection">
     <div class="profile">
-      <div class="avatar"><img alt="Emilio" src="data:image/jpeg;base64,__IMG_AV_0__"></div>
+      <div class="avatar"><img alt="Emilio" data-b64="assets/av.b64"></div>
       <div class="who">
         <h1>Emilio</h1>
         <div class="tags">He/Him &nbsp;-&nbsp; DE/PL/EN &nbsp;-&nbsp; 15 &nbsp; <span class="chip">Night Active</span> <span class="chip">Loves Gaming</span></div>
@@ -195,14 +195,14 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--am
     <h2>Games I play</h2>
     <div class="games">
       <div class="game">
-        <img alt="Nuclear Option" src="data:image/jpeg;base64,__IMG_NU_0__">
+        <img alt="Nuclear Option" data-b64="assets/nu.b64">
         <div>
           <h3>Nuclear Option</h3>
           <p>I love tactical shooters and im looking for a longtime squad</p>
         </div>
       </div>
       <div class="game">
-        <img alt="WarThunder" src="data:image/jpeg;base64,__IMG_WT_0__">
+        <img alt="WarThunder" data-b64="assets/wt.b64">
         <div>
           <h3>WarThunder</h3>
           <p>I love games where you can make things go boom!</p>
@@ -214,12 +214,12 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--am
   <section class="card" id="gallerySection">
     <h2>My Hall of Fame</h2>
     <div class="gallery">
-      <figure><img alt="War Thunder" src="data:image/jpeg;base64,__IMG_G1_0__"></figure>
-      <figure><img alt="War Thunder" src="data:image/jpeg;base64,__IMG_G2_0__"></figure>
-      <figure><img alt="War Thunder" src="data:image/jpeg;base64,__IMG_G3_0__"></figure>
-      <figure><img alt="City lights" src="data:image/jpeg;base64,__IMG_G4_0__"></figure>
-      <figure><img alt="Sakura river" src="data:image/jpeg;base64,__IMG_G5_0__"></figure>
-      <figure><img alt="Nuclear Option" src="data:image/jpeg;base64,__IMG_G6_0__"></figure>
+      <figure><img alt="War Thunder" data-b64="assets/g1.b64"></figure>
+      <figure><img alt="War Thunder" data-b64="assets/g2.b64"></figure>
+      <figure><img alt="War Thunder" data-b64="assets/g3.b64"></figure>
+      <figure><img alt="City lights" data-b64="assets/g4.b64"></figure>
+      <figure><img alt="Sakura river" data-b64="assets/g5.b64"></figure>
+      <figure><img alt="Nuclear Option" data-b64="assets/g6.b64"></figure>
     </div>
     <div class="btnrow">
       <a class="btn" href="#mainSection" id="backBtn" role="button">Back</a>
@@ -230,6 +230,15 @@ h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--am
 </main>
 <script>
 (function(){
+  var loads=document.querySelectorAll('[data-b64]');
+  Array.prototype.forEach.call(loads,function(el){
+    var url=el.getAttribute('data-b64');
+    fetch(url).then(function(r){return r.text();}).then(function(t){
+      var d='data:image/jpeg;base64,'+t.trim();
+      if(el.tagName==='IMG'){el.src=d;}
+      else{el.style.backgroundImage="url('"+d+"')";}
+    }).catch(function(){});
+  });
   var gallery=document.getElementById('gallerySection');
   var gb=document.getElementById('galleryBtn');
   var bb=document.getElementById('backBtn');
